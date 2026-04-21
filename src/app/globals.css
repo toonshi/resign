@@ -1,15 +1,6 @@
-@import "tailwindcss";
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +10,73 @@
   }
 }
 
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
 body {
-  background: var(--background);
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@page {
+  size: A4;
+  margin: 2.54cm; /* APA standard 1-inch margins */
+}
+
+@media print {
+  .hero, header, .actions {
+    display: none !important;
+  }
+
+  .report-container {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .report-header {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: "Times New Roman", Times, serif !important;
+  }
+
+  .report-content {
+    font-size: 12pt !important;
+    line-height: 2 !important; /* APA double spacing */
+  }
+
+  /* Page numbers (only works in some browsers, but good practice) */
+  @page {
+    @top-right {
+      content: counter(page);
+    }
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .mermaid-chart {
+    page-break-inside: avoid;
+  }
 }
