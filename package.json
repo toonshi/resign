@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^1.1.9",
+    "@react-pdf/renderer": "^4.5.1",
     "ai": "^4.1.45",
     "lucide-react": "^0.474.0",
     "mermaid": "^11.14.0",
